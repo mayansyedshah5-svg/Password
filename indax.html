@@ -1,80 +1,142 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <STYLE>
-        *{
-            padding: 0px;
-            margin: 0px;
-            box-sizing: border-box;
+    <title>Student Marksheet</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 30px;
         }
-    html{
-        scroll-behavior: smooth;
-    }
-    nav, section, footer{
-        border: 3px solid black;
-        font-size: 30px;
-        font-weight: bold;
-        text-align: center;
-        align-content: center;
-    }
-    nav, footer{
-        width: 100%;
-        background-color: bisque;
-        height: 100px;
-        padding: 30px;
-        align-content: center;
-    }
-    div{
-        display: flex;
-        justify-content: right;
-        justify-content: center;
-        justify-content: space-around;
-        justify-content: space-evenly;
-        justify-content: space-between;
-        justify-content: left;
 
-        background-color: cadetblue;
-        border: 3px solid rgb(25, 25, 159);
-    }
-    li{
-        list-style: none;
-        border: 3px solid black;
-        background-color: lightblue;
-    }
-    section{
-        width: 80%;
-        background-color: cyan;
-        height: 300vh;
-        padding: 30px;
-        margin: auto;
-    }
-    </STYLE>
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 8px;
+        }
 
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            width: 95%;
+            margin: 7px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        #marksheet {
+            display: none;
+        }
+    </style>
 </head>
 <body>
-    
-<nav>
-    TOP
-    <P id="TOP">IF YOU WANT TO GO DOWN <a href="#BOTTOM">CLICK HERE</a></P>
-</nav>
 
-<!-- <SECTION>
-    <DIV>
-        <LI>BOX 1</LI>
-        <LI>BOX 2</LI>
-        <LI>BOX 3</LI>
-    </DIV>
-</SECTION> -->
+<div class="container" id="login">
+    <h2>Student Login</h2>
+    <input type="password" id="password"
+           placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+    <p id="message"></p>
+</div>
 
-<FOOTER>
-    BOTTOM
-    <P id="BOTTOM">IF YOU WNAT TO GO UP <a href="TOP">CLICK HERE</a> </P>
-</FOOTER>
+<div class="container" id="marksheet">
+    <h2>Student Marksheet</h2>
 
+    <p>Student Name:</p>
+    <input id="name" placeholder="Enter Name">
 
+    <p>Roll Number:</p>
+    <input id="roll" placeholder="Enter Roll Number">
+
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+        </tr>
+        <tr>
+            <td>English</td>
+            <td><input type="number" id="english"></td>
+        </tr>
+        <tr>
+            <td>Mathematics</td>
+            <td><input type="number" id="math"></td>
+        </tr>
+        <tr>
+            <td>Physics</td>
+            <td><input type="number" id="physics"></td>
+        </tr>
+    </table>
+
+    <br>
+    <button onclick="calculate()">Calculate Result</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+function login() {
+    let pass = document.getElementById("password").value;
+
+    if (pass === "student123") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("marksheet").style.display = "block";
+    } else {
+        document.getElementById("message").innerText =
+            "Incorrect password!";
+    }
+}
+
+function calculate() {
+    let e = Number(document.getElementById("english").value);
+    let m = Number(document.getElementById("math").value);
+    let p = Number(document.getElementById("physics").value);
+
+    if ([e,m,p].some(x => !Number.isInteger(x) || x < 0 || x > 100)) {
+        document.getElementById("result").innerText =
+            "Enter valid marks between 0 and 100.";
+        return;
+    }
+
+    let total = e + m + p;
+    let percentage = total / 3;
+
+    let grade = percentage >= 80 ? "A" :
+                percentage >= 70 ? "B" :
+                percentage >= 60 ? "C" :
+                percentage >= 50 ? "D" : "F";
+
+    document.getElementById("result").innerHTML =
+        "Student: " + document.getElementById("name").value +
+        "<br>Roll Number: " + document.getElementById("roll").value +
+        "<br>Total Marks: " + total + " / 300" +
+        "<br>Percentage: " + percentage.toFixed(2) + "%" +
+        "<br>Grade: " + grade;
+}
+</script>
 
 </body>
 </html>
